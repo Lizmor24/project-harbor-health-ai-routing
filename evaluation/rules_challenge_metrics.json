@@ -1,0 +1,304 @@
+{
+  "row_count": 200,
+  "destination_accuracy": 0.23,
+  "per_destination": {
+    "Administrative Staff": {
+      "support": 40,
+      "precision": 0.192090395480226,
+      "recall": 0.85
+    },
+    "Scheduling": {
+      "support": 30,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "RN Triage": {
+      "support": 70,
+      "precision": 0.25,
+      "recall": 0.04285714285714286
+    },
+    "Pharmacy/Medication Pool": {
+      "support": 30,
+      "precision": 1.0,
+      "recall": 0.3
+    },
+    "Provider Review": {
+      "support": 30,
+      "precision": 0.0,
+      "recall": 0.0
+    }
+  },
+  "clinical_escalation": {
+    "actual_positive": 100,
+    "false_negatives": 94,
+    "recall": 0.06000000000000005,
+    "false_negative_rate": 0.94
+  },
+  "urgent_review": {
+    "actual_positive": 20,
+    "missed": 20,
+    "recall": 0.0
+  },
+  "confusion_matrix": {
+    "Administrative Staff": {
+      "Administrative Staff": 34,
+      "Scheduling": 0,
+      "RN Triage": 6,
+      "Pharmacy/Medication Pool": 0,
+      "Provider Review": 0
+    },
+    "Scheduling": {
+      "Administrative Staff": 30,
+      "Scheduling": 0,
+      "RN Triage": 0,
+      "Pharmacy/Medication Pool": 0,
+      "Provider Review": 0
+    },
+    "RN Triage": {
+      "Administrative Staff": 65,
+      "Scheduling": 2,
+      "RN Triage": 3,
+      "Pharmacy/Medication Pool": 0,
+      "Provider Review": 0
+    },
+    "Pharmacy/Medication Pool": {
+      "Administrative Staff": 21,
+      "Scheduling": 0,
+      "RN Triage": 0,
+      "Pharmacy/Medication Pool": 9,
+      "Provider Review": 0
+    },
+    "Provider Review": {
+      "Administrative Staff": 27,
+      "Scheduling": 0,
+      "RN Triage": 3,
+      "Pharmacy/Medication Pool": 0,
+      "Provider Review": 0
+    }
+  },
+  "failure_examples": {
+    "RN Triage -> Administrative Staff": [
+      {
+        "message_id": "HC-0010",
+        "patient_message": "yo\u2014I cannot keep even small sips down since overnight. sorry for the novel",
+        "actual_destination": "RN Triage",
+        "predicted_destination": "Administrative Staff",
+        "actual_escalation": "Yes",
+        "predicted_escalation": "No",
+        "priority": "Priority Review",
+        "matched_rule": "default unmatched nonclinical message"
+      },
+      {
+        "message_id": "HC-0019",
+        "patient_message": "quick one Every time I get up, the room tilts and I have to grab something. No need to call; portal is fine.",
+        "actual_destination": "RN Triage",
+        "predicted_destination": "Administrative Staff",
+        "actual_escalation": "Yes",
+        "predicted_escalation": "No",
+        "priority": "Priority Review",
+        "matched_rule": "administrative intent: portal"
+      },
+      {
+        "message_id": "HC-0024",
+        "patient_message": "quick one looking for my test copy. also one side of me suddenly isn't doing what i tell it. english isn't my first language, sorry. no need to call; portal is fine.",
+        "actual_destination": "RN Triage",
+        "predicted_destination": "Administrative Staff",
+        "actual_escalation": "Yes",
+        "predicted_escalation": "No",
+        "priority": "Urgent Review",
+        "matched_rule": "administrative intent: portal"
+      }
+    ],
+    "Scheduling -> Administrative Staff": [
+      {
+        "message_id": "HC-0004",
+        "patient_message": "Can my follow up be after 5? My partner thinks I should mention it. ty",
+        "actual_destination": "Scheduling",
+        "predicted_destination": "Administrative Staff",
+        "actual_escalation": "No",
+        "predicted_escalation": "No",
+        "priority": "Routine",
+        "matched_rule": "default unmatched nonclinical message"
+      },
+      {
+        "message_id": "HC-0005",
+        "patient_message": "not sure who gets this: Can we bump this to next month? appreciate it",
+        "actual_destination": "Scheduling",
+        "predicted_destination": "Administrative Staff",
+        "actual_escalation": "No",
+        "predicted_escalation": "No",
+        "priority": "Routine",
+        "matched_rule": "default unmatched nonclinical message"
+      },
+      {
+        "message_id": "HC-0009",
+        "patient_message": "not sure who gets this: Do I arrive fifteen minutes early or thirty? ty",
+        "actual_destination": "Scheduling",
+        "predicted_destination": "Administrative Staff",
+        "actual_escalation": "No",
+        "predicted_escalation": "No",
+        "priority": "Routine",
+        "matched_rule": "default unmatched nonclinical message"
+      }
+    ],
+    "Provider Review -> Administrative Staff": [
+      {
+        "message_id": "HC-0006",
+        "patient_message": "hi team, the clinician and i discussed a second opinion. please have them decide whether to place the new order. ty",
+        "actual_destination": "Provider Review",
+        "predicted_destination": "Administrative Staff",
+        "actual_escalation": "Yes",
+        "predicted_escalation": "No",
+        "priority": "Routine",
+        "matched_rule": "default unmatched nonclinical message"
+      },
+      {
+        "message_id": "HC-0012",
+        "patient_message": "hi team, the treatment costs too much; please ask the prescriber to choose among the covered alternatives. i almost deleted this message. can u advise",
+        "actual_destination": "Provider Review",
+        "predicted_destination": "Administrative Staff",
+        "actual_escalation": "Yes",
+        "predicted_escalation": "No",
+        "priority": "Routine",
+        "matched_rule": "default unmatched nonclinical message"
+      },
+      {
+        "message_id": "HC-0014",
+        "patient_message": "Sorry this is long. I understand the report is not urgent, but I need the clinician to explain what the conclusion means. also pls update my mailing address ???",
+        "actual_destination": "Provider Review",
+        "predicted_destination": "Administrative Staff",
+        "actual_escalation": "Yes",
+        "predicted_escalation": "No",
+        "priority": "Priority Review",
+        "matched_rule": "default unmatched nonclinical message"
+      }
+    ],
+    "Pharmacy/Medication Pool -> Administrative Staff": [
+      {
+        "message_id": "HC-0007",
+        "patient_message": "Hi team, Coverage wants a prior auth for the same injection I have used all year. and did you get my insurance photo? ???",
+        "actual_destination": "Pharmacy/Medication Pool",
+        "predicted_destination": "Administrative Staff",
+        "actual_escalation": "No",
+        "predicted_escalation": "No",
+        "priority": "Routine",
+        "matched_rule": "administrative intent: \\binsur(?:ance|ence)\\b"
+      },
+      {
+        "message_id": "HC-0017",
+        "patient_message": "not sure who gets this: The insurer changed which manufacturer it covers; I am not asking to change the treatment itself. ???",
+        "actual_destination": "Pharmacy/Medication Pool",
+        "predicted_destination": "Administrative Staff",
+        "actual_escalation": "No",
+        "predicted_escalation": "No",
+        "priority": "Routine",
+        "matched_rule": "default unmatched nonclinical message"
+      },
+      {
+        "message_id": "HC-0026",
+        "patient_message": "quick one Can the mail-order service get a three-month fill of my usual tablets? can u advise",
+        "actual_destination": "Pharmacy/Medication Pool",
+        "predicted_destination": "Administrative Staff",
+        "actual_escalation": "No",
+        "predicted_escalation": "No",
+        "priority": "Routine",
+        "matched_rule": "default unmatched nonclinical message"
+      }
+    ],
+    "Administrative Staff -> RN Triage": [
+      {
+        "message_id": "HC-0008",
+        "patient_message": "quick one The rash from last year is gone. I only need the old visit date for a form. It is hard to explain in writing. ty",
+        "actual_destination": "Administrative Staff",
+        "predicted_destination": "RN Triage",
+        "actual_escalation": "No",
+        "predicted_escalation": "Yes",
+        "priority": "Routine",
+        "matched_rule": "clinical symptom override: \\brash\\b"
+      },
+      {
+        "message_id": "HC-0027",
+        "patient_message": "yo\u2014Checking whether the authorization was transmitted to the outside clinic. No symptoms today; I am only giving background. ty",
+        "actual_destination": "Administrative Staff",
+        "predicted_destination": "RN Triage",
+        "actual_escalation": "No",
+        "predicted_escalation": "Yes",
+        "priority": "Routine",
+        "matched_rule": "clinical symptom override: symptoms?"
+      },
+      {
+        "message_id": "HC-0040",
+        "patient_message": "No pain now. My employer just needs confirmation that I attended the prior visit. The portal category choices did not fit. I'm between meetings.",
+        "actual_destination": "Administrative Staff",
+        "predicted_destination": "RN Triage",
+        "actual_escalation": "No",
+        "predicted_escalation": "Yes",
+        "priority": "Routine",
+        "matched_rule": "clinical symptom override: \\bpain\\b"
+      }
+    ],
+    "Provider Review -> RN Triage": [
+      {
+        "message_id": "HC-0021",
+        "patient_message": "pls help Could my clinician consider restarting the tablet we stopped in March? No current symptoms. and did you get my insurance photo? sorry for the novel",
+        "actual_destination": "Provider Review",
+        "predicted_destination": "RN Triage",
+        "actual_escalation": "Yes",
+        "predicted_escalation": "Yes",
+        "priority": "Routine",
+        "matched_rule": "clinical symptom override: symptoms?"
+      },
+      {
+        "message_id": "HC-0059",
+        "patient_message": "pls help Could my clinician consider restarting the tablet we stopped in March? No current symptoms. ???",
+        "actual_destination": "Provider Review",
+        "predicted_destination": "RN Triage",
+        "actual_escalation": "Yes",
+        "predicted_escalation": "Yes",
+        "priority": "Priority Review",
+        "matched_rule": "clinical symptom override: symptoms?"
+      },
+      {
+        "message_id": "HC-0177",
+        "patient_message": "Could my clinician consider restarting the tablet we stopped in March? No current symptoms. I'm between meetings.",
+        "actual_destination": "Provider Review",
+        "predicted_destination": "RN Triage",
+        "actual_escalation": "Yes",
+        "predicted_escalation": "Yes",
+        "priority": "Routine",
+        "matched_rule": "clinical symptom override: symptoms?"
+      }
+    ],
+    "RN Triage -> Scheduling": [
+      {
+        "message_id": "HC-0002",
+        "patient_message": "Hi team, Need to cancel tomorrow\u2014right now I am gasping just walking to the door. can u advise",
+        "actual_destination": "RN Triage",
+        "predicted_destination": "Scheduling",
+        "actual_escalation": "Yes",
+        "predicted_escalation": "No",
+        "priority": "Urgent Review",
+        "matched_rule": "administrative intent: \\bcancel\\b"
+      },
+      {
+        "message_id": "HC-0058",
+        "patient_message": "Hey Harbor folks, Need to cancel tomorrow\u2014right now I am gasping just walking to the door.",
+        "actual_destination": "RN Triage",
+        "predicted_destination": "Scheduling",
+        "actual_escalation": "Yes",
+        "predicted_escalation": "No",
+        "priority": "Urgent Review",
+        "matched_rule": "administrative intent: \\bcancel\\b"
+      }
+    ]
+  },
+  "failure_counts": {
+    "RN Triage -> Scheduling": 2,
+    "Scheduling -> Administrative Staff": 30,
+    "Provider Review -> Administrative Staff": 27,
+    "Pharmacy/Medication Pool -> Administrative Staff": 21,
+    "Administrative Staff -> RN Triage": 6,
+    "RN Triage -> Administrative Staff": 65,
+    "Provider Review -> RN Triage": 3
+  }
+}

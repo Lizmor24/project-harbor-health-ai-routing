@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Harbor Health AI-assisted patient message routing portfolio prototype">
+  <title>Harbor Health · Message Routing Assistant</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-lockup" aria-label="Harbor Health">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 44 44" role="img">
+            <path d="M10 13.5c5.1 0 7.6 3.1 12 3.1s6.9-3.1 12-3.1v7.2c-5.1 0-7.6 3.1-12 3.1s-6.9-3.1-12-3.1v-7.2Z" />
+            <path d="M10 25.4c5.1 0 7.6 3.1 12 3.1s6.9-3.1 12-3.1v5.1c-5.1 0-7.6 3.1-12 3.1s-6.9-3.1-12-3.1v-5.1Z" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">Harbor Health</div>
+          <div class="product-name">Message Routing Assistant</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="demo-pill"><span class="demo-dot"></span>Simulation mode</div>
+        <button class="icon-button" aria-label="Help and information" title="Help and information">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.3 2.3 0 1 1 3.5 2c-.8.5-1.3 1-1.3 2"/><path d="M12 16.8h.01"/></svg>
+        </button>
+        <div class="user-chip" aria-label="Signed in as Maya Alvarez, Medical Assistant">
+          <span class="avatar">MA</span>
+          <span class="user-meta"><strong>Maya Alvarez</strong><small>Medical Assistant</small></span>
+        </div>
+      </div>
+    </header>
+
+    <div class="safety-banner" role="note">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3.5 19h17L12 3Z"/><path d="M12 9v4.5M12 17h.01"/></svg>
+      <p><strong>Portfolio simulation.</strong> Recommendations are pre-scripted for demonstration and are not clinically validated. A staff member must review every message.</p>
+    </div>
+
+    <main class="workspace">
+      <aside class="queue-panel" aria-label="Patient message queue">
+        <div class="queue-header">
+          <div>
+            <p class="eyebrow">Team inbox</p>
+            <h1>Patient messages</h1>
+          </div>
+          <span class="count-badge" id="queue-count">5</span>
+        </div>
+        <div class="queue-tools">
+          <label class="search-field">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+            <span class="sr-only">Search messages</span>
+            <input type="search" id="queue-search" placeholder="Search messages">
+          </label>
+          <button class="filter-button" type="button" aria-label="Filter queue" title="Filters are simulated">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+          </button>
+        </div>
+        <div class="queue-tabs" role="tablist" aria-label="Message queue status">
+          <button class="queue-tab active" role="tab" aria-selected="true">Needs review <span>5</span></button>
+          <button class="queue-tab" role="tab" aria-selected="false" disabled>Completed</button>
+        </div>
+        <div class="message-list" id="message-list"></div>
+      </aside>
+
+      <section class="review-panel" aria-live="polite">
+        <div class="review-toolbar">
+          <button class="mobile-queue-button" id="mobile-queue-button" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+            Queue
+          </button>
+          <div class="toolbar-context">
+            <span class="status-dot"></span>
+            <span>Awaiting review</span>
+            <span class="divider">•</span>
+            <span id="received-time">Received 8 min ago</span>
+          </div>
+          <div class="pagination" aria-label="Queue navigation">
+            <button id="previous-message" class="icon-button" aria-label="Previous message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+            <span id="message-position">1 of 5</span>
+            <button id="next-message" class="icon-button" aria-label="Next message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+          </div>
+        </div>
+
+        <div class="review-content">
+          <article class="message-card">
+            <div class="patient-row">
+              <div class="patient-avatar" id="patient-initials">EC</div>
+              <div class="patient-copy">
+                <div class="patient-heading">
+                  <h2 id="patient-name">Elena C.</h2>
+                  <span class="fictional-tag">Fictional patient</span>
+                </div>
+                <p id="message-subject">Question about my statement</p>
+              </div>
+              <button class="more-button" aria-label="More message actions" title="More actions">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+              </button>
+            </div>
+            <div class="message-body" id="patient-message"></div>
+          </article>
+
+          <section class="recommendation-card" aria-labelledby="recommendation-heading">
+            <div class="recommendation-topline">
+              <div class="ai-label">
+                <span class="ai-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 3.5 14 9l5.5 2-5.5 2-2 5.5-2-5.5-5.5-2L10 9l2-5.5Z"/><path d="m18.2 4 .7 2 .1.1 2 .7-2 .7-.1.1-.7 2-.7-2-.1-.1-2-.7 2-.7Z"/></svg>
+                </span>
+                <div>
+                  <p class="eyebrow">Simulated AI recommendation</p>
+                  <h2 id="recommendation-heading">Routing recommendation</h2>
+                </div>
+              </div>
+              <span class="simulation-tag">Demo only</span>
+            </div>
+
+            <div class="recommendation-grid">
+              <div class="recommendation-field">
+                <span class="field-label">Destination</span>
+                <div id="destination-badge" class="destination-badge"></div>
+              </div>
+              <div class="recommendation-field">
+                <span class="field-label">Priority</span>
+                <div id="priority-badge" class="priority-badge"></div>
+              </div>
+            </div>
+
+            <div class="rationale-block">
+              <div class="rationale-heading">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M8.4 14.5A6 6 0 1 1 15.6 14.5c-.8.6-1.1 1.1-1.1 1.5h-5c0-.4-.3-.9-1.1-1.5Z"/></svg>
+                <span>Why this route</span>
+              </div>
+              <p id="routing-rationale"></p>
+            </div>
+
+            <div class="action-area" id="default-actions">
+              <button class="button primary" id="accept-button" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+                Accept recommendation
+              </button>
+              <button class="button secondary" id="change-button" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M4 17h16M17 4v6M10 14v6"/></svg>
+                Change route
+              </button>
+              <button class="button tertiary" id="escalate-button" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m0 0-5 5m5-5 5 5"/></svg>
+                Escalate for review
+              </button>
+            </div>
+
+            <form class="change-form" id="change-form" hidden>
+              <div class="form-heading">
+                <div>
+                  <p class="eyebrow">Staff override</p>
+                  <h3>Choose a different route</h3>
+                </div>
+                <button class="icon-button" id="close-change-form" type="button" aria-label="Close change route form">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+                </button>
+              </div>
+              <fieldset>
+                <legend class="field-label">New destination</legend>
+                <div class="route-options" id="route-options"></div>
+              </fieldset>
+              <label class="reason-field">
+                <span class="field-label">Why are you changing the recommendation? <em>Optional</em></span>
+                <textarea id="override-reason" rows="3" placeholder="Add context to help Harbor Health understand override patterns during a pilot…"></textarea>
+              </label>
+              <div class="form-actions">
+                <button class="button secondary" id="cancel-change" type="button">Cancel</button>
+                <button class="button primary" id="save-change" type="submit">Save route change</button>
+              </div>
+            </form>
+          </section>
+
+          <p class="audit-note">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 2.7 8.5 7 10 4.3-1.5 7-5.4 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+            Your action will be recorded in this simulated workflow audit trail.
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="mobile-overlay" id="mobile-overlay"></div>
+  <script src="app.js"></script>
+</body>
+</html>

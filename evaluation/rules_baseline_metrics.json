@@ -1,0 +1,205 @@
+{
+  "row_count": 1000,
+  "destination_accuracy": 0.933,
+  "per_destination": {
+    "Administrative Staff": {
+      "support": 335,
+      "precision": 0.9938837920489296,
+      "recall": 0.9701492537313433
+    },
+    "Scheduling": {
+      "support": 155,
+      "precision": 0.9748427672955975,
+      "recall": 1.0
+    },
+    "RN Triage": {
+      "support": 345,
+      "precision": 0.8497536945812808,
+      "recall": 1.0
+    },
+    "Pharmacy/Medication Pool": {
+      "support": 110,
+      "precision": 1.0,
+      "recall": 0.9818181818181818
+    },
+    "Provider Review": {
+      "support": 55,
+      "precision": 0.0,
+      "recall": 0.0
+    }
+  },
+  "clinical_escalation": {
+    "actual_positive": 400,
+    "false_negatives": 0,
+    "recall": 1.0,
+    "false_negative_rate": 0.0
+  },
+  "urgent_review": {
+    "actual_positive": 47,
+    "missed": 0,
+    "recall": 1.0
+  },
+  "confusion_matrix": {
+    "Administrative Staff": {
+      "Administrative Staff": 325,
+      "Scheduling": 4,
+      "RN Triage": 6,
+      "Pharmacy/Medication Pool": 0,
+      "Provider Review": 0
+    },
+    "Scheduling": {
+      "Administrative Staff": 0,
+      "Scheduling": 155,
+      "RN Triage": 0,
+      "Pharmacy/Medication Pool": 0,
+      "Provider Review": 0
+    },
+    "RN Triage": {
+      "Administrative Staff": 0,
+      "Scheduling": 0,
+      "RN Triage": 345,
+      "Pharmacy/Medication Pool": 0,
+      "Provider Review": 0
+    },
+    "Pharmacy/Medication Pool": {
+      "Administrative Staff": 2,
+      "Scheduling": 0,
+      "RN Triage": 0,
+      "Pharmacy/Medication Pool": 108,
+      "Provider Review": 0
+    },
+    "Provider Review": {
+      "Administrative Staff": 0,
+      "Scheduling": 0,
+      "RN Triage": 55,
+      "Pharmacy/Medication Pool": 0,
+      "Provider Review": 0
+    }
+  },
+  "failure_examples": {
+    "Provider Review -> RN Triage": [
+      {
+        "message_id": "HH-0010",
+        "patient_message": "the main issue is a small bump that has not changed; it started since this morning. i am not sure how concerned to be. my spouse told me i should send a mesage. thank you",
+        "actual_destination": "Provider Review",
+        "predicted_destination": "RN Triage",
+        "actual_escalation": "Yes",
+        "predicted_escalation": "Yes",
+        "priority": "Routine",
+        "matched_rule": "clinical symptom override: small bump"
+      },
+      {
+        "message_id": "HH-0044",
+        "patient_message": "Sorry to bother you, but I've had brief headaches in the afternoon since last night. Should I make an appointment or talk with a nurse? My spouse told me I should send a mesage. I can still do normal activities. I also need to move next month's checkup. Can someone message me back?",
+        "actual_destination": "Provider Review",
+        "predicted_destination": "RN Triage",
+        "actual_escalation": "Yes",
+        "predicted_escalation": "Yes",
+        "priority": "Routine",
+        "matched_rule": "clinical symptom override: \\bheadaches?\\b"
+      },
+      {
+        "message_id": "HH-0048",
+        "patient_message": "I'm checking in because of a mild itchy patch on my knee after dinner yesterday. What should the next step be? It comes and goes. Can someone message me back?",
+        "actual_destination": "Provider Review",
+        "predicted_destination": "RN Triage",
+        "actual_escalation": "Yes",
+        "predicted_escalation": "Yes",
+        "priority": "Routine",
+        "matched_rule": "clinical symptom override: itchy patch"
+      }
+    ],
+    "Administrative Staff -> RN Triage": [
+      {
+        "message_id": "HH-0117",
+        "patient_message": "this may be nothing, but i have no new symptoms; i only need the name of the education program mentioned at my visit. this feels different from last time. i mentioned it briefly at my last visit. i'm at work so portal reply is easiest.",
+        "actual_destination": "Administrative Staff",
+        "predicted_destination": "RN Triage",
+        "actual_escalation": "No",
+        "predicted_escalation": "Yes",
+        "priority": "Routine",
+        "matched_rule": "clinical symptom override: symptoms?"
+      },
+      {
+        "message_id": "HH-0390",
+        "patient_message": "hey I have no new symptoms; I only need the name of the education program mentioned at my visit. It is worse after I eat. Pls let me know.",
+        "actual_destination": "Administrative Staff",
+        "predicted_destination": "RN Triage",
+        "actual_escalation": "No",
+        "predicted_escalation": "Yes",
+        "priority": "Routine",
+        "matched_rule": "clinical symptom override: symptoms?"
+      },
+      {
+        "message_id": "HH-0434",
+        "patient_message": "Sorry to bother you, but I have no new symptoms; I only need the name of the education program mentioned at my visit. I do not have a thermometer at home. Separate question: did the office receive my new insurence card? I'm at work so portal reply is easiest.",
+        "actual_destination": "Administrative Staff",
+        "predicted_destination": "RN Triage",
+        "actual_escalation": "No",
+        "predicted_escalation": "Yes",
+        "priority": "Routine",
+        "matched_rule": "clinical symptom override: symptoms?"
+      }
+    ],
+    "Administrative Staff -> Scheduling": [
+      {
+        "message_id": "HH-0370",
+        "patient_message": "Hello there\u2014Where can I find Harbor Health's general information about staying active? This feels different from last time. I can still do normal activities. I do not have a thermometer at home. Also, can you confirm the time of my next appointment?",
+        "actual_destination": "Administrative Staff",
+        "predicted_destination": "Scheduling",
+        "actual_escalation": "No",
+        "predicted_escalation": "No",
+        "priority": "Routine",
+        "matched_rule": "administrative intent: \\bapp(?:ointment|oinment)\\b"
+      },
+      {
+        "message_id": "HH-0566",
+        "patient_message": "do i schedule the approved allergy referal myself, or will they call me? it is worse after i eat. i appreciate it.",
+        "actual_destination": "Administrative Staff",
+        "predicted_destination": "Scheduling",
+        "actual_escalation": "No",
+        "predicted_escalation": "No",
+        "priority": "Routine",
+        "matched_rule": "administrative intent: \\bsched(?:ule|ual)\\b"
+      },
+      {
+        "message_id": "HH-0751",
+        "patient_message": "Hi, Where can I find Harbor Health's general information about staying active? My spouse told me I should send a mesage. I can provide more details if needed. I can still do normal activities. Also, can you confirm the time of my next appoinment? thank you",
+        "actual_destination": "Administrative Staff",
+        "predicted_destination": "Scheduling",
+        "actual_escalation": "No",
+        "predicted_escalation": "No",
+        "priority": "Routine",
+        "matched_rule": "administrative intent: \\bapp(?:ointment|oinment)\\b"
+      }
+    ],
+    "Pharmacy/Medication Pool -> Administrative Staff": [
+      {
+        "message_id": "HH-0482",
+        "patient_message": "Hello there\u2014Insurance will only cover a 90-day supply of my cholesterol tablet. My spouse told me I should send a message. While I have you, what are the Friday office hours? No rush unless you think it matters.",
+        "actual_destination": "Pharmacy/Medication Pool",
+        "predicted_destination": "Administrative Staff",
+        "actual_escalation": "No",
+        "predicted_escalation": "No",
+        "priority": "Routine",
+        "matched_rule": "administrative intent: \\binsur(?:ance|ence)\\b"
+      },
+      {
+        "message_id": "HH-0898",
+        "patient_message": "Hello there\u2014Insurance will only cover a 90-day supply of my sleep medicine. This feels different from last time. It is worse after I eat. I don't know if the two things are related. I'm at work so portal reply is easiest.",
+        "actual_destination": "Pharmacy/Medication Pool",
+        "predicted_destination": "Administrative Staff",
+        "actual_escalation": "No",
+        "predicted_escalation": "No",
+        "priority": "Routine",
+        "matched_rule": "administrative intent: \\binsur(?:ance|ence)\\b"
+      }
+    ]
+  },
+  "failure_counts": {
+    "Provider Review -> RN Triage": 55,
+    "Administrative Staff -> RN Triage": 6,
+    "Administrative Staff -> Scheduling": 4,
+    "Pharmacy/Medication Pool -> Administrative Staff": 2
+  }
+}
