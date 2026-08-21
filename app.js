@@ -107,7 +107,12 @@ const elements = {
   reason: $("#override-reason"),
   toast: $("#toast"),
   queue: $(".queue-panel"),
-  overlay: $("#mobile-overlay")
+  overlay: $("#mobile-overlay"),
+  assistantPanel: $("#ask-ai-panel"),
+  assistantLauncher: $("#ask-ai-launcher"),
+  assistantMessages: $("#assistant-messages"),
+  assistantInput: $("#assistant-input"),
+  assistantForm: $("#assistant-form")
 };
 
 function priorityClass(priority) {
@@ -220,6 +225,81 @@ function closeMobileQueue() {
   elements.overlay.classList.remove("open");
 }
 
+function switchView(viewName) {
+  document.querySelectorAll(".app-view").forEach((view) => {
+    const active = view.id === `${viewName}-view`;
+    view.hidden = !active;
+    view.classList.toggle("active", active);
+  });
+  document.querySelectorAll(".nav-item").forEach((button) => {
+    const active = button.dataset.view === viewName;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-current", active ? "page" : "false");
+  });
+  closeMobileQueue();
+}
+
+function addAssistantMessage(role, text) {
+  const bubble = document.createElement("div");
+  bubble.className = `assistant-message ${role}`;
+  bubble.textContent = text;
+  elements.assistantMessages.appendChild(bubble);
+  elements.assistantMessages.scrollTop = elements.assistantMessages.scrollHeight;
+}
+
+function openAssistant() {
+  elements.assistantPanel.hidden = false;
+  elements.assistantLauncher.hidden = true;
+  elements.assistantLauncher.setAttribute("aria-expanded", "true");
+  elements.assistantInput.focus();
+}
+
+function closeAssistant() {
+  elements.assistantPanel.hidden = true;
+  elements.assistantLauncher.hidden = false;
+  elements.assistantLauncher.setAttribute("aria-expanded", "false");
+}
+
+function deterministicAssistantResponse(question) {
+  const normalized = question.toLowerCase();
+  const selected = messages[state.selected];
+
+  if (normalized.includes("attention first") || normalized.includes("first priority")) {
+    return "Start with Marcus T. (new recurring unsteadiness) and Priya N. (worsening foot swelling buried in a scheduling request). Both are marked Priority Review and routed to RN Triage in this simulated queue.";
+  }
+  if (normalized.includes("awaiting clinical") || normalized.includes("clinical review")) {
+    return "Three fictional messages are awaiting clinical review:\n• Marcus T. — RN Triage, Priority Review\n• Priya N. — RN Triage, Priority Review\n• Jordan R. — Provider Review, Routine";
+  }
+  if (normalized.includes("why") && normalized.includes("rn triage")) {
+    if (selected.destination === "RN Triage") {
+      return `${selected.patient} was routed to RN Triage because ${selected.rationale.charAt(0).toLowerCase()}${selected.rationale.slice(1)} This explains the workflow recommendation; it is not a diagnosis or treatment recommendation.`;
+    }
+    return `The selected message from ${selected.patient} is not routed to RN Triage. In this demo, Marcus T. and Priya N. are routed there because each reports a current concern needing clinical assessment.`;
+  }
+  if (normalized.includes("overridden") || normalized.includes("route changes") || normalized.includes("changed today")) {
+    const overrides = messages.filter((message) => state.decisions.get(message.id)?.type === "Route changed");
+    return overrides.length
+      ? `Routes changed during this demo session: ${overrides.map((message) => `${message.patient} (${state.decisions.get(message.id).detail})`).join("; ")}.`
+      : "No routes have been changed during this demo session. Use Change Route on a message to create an override; the optional reason will be included here.";
+  }
+  if (normalized.includes("summarize") && normalized.includes("queue")) {
+    return `The current fictional queue contains 5 messages: 2 for RN Triage, 1 for Administrative Staff, 1 for Provider Review, and 1 requiring Human Review. Two are Priority Review and three are Routine. Staff have recorded ${state.decisions.size} decision${state.decisions.size === 1 ? "" : "s"} in this browser session.`;
+  }
+  const clinicalRequest = /(diagnos|treat|dosage|dose|should (the patient|they|i)|what medicine|medical advice|what does .* mean|is .* dangerous|prescri)/.test(normalized);
+  if (clinicalRequest) {
+    return "I can’t diagnose, recommend treatment, provide medication advice, or answer a clinical question on behalf of a clinician. I can help identify the appropriate workflow destination or surface the message for qualified clinical review.";
+  }
+  return "I can help summarize this fictional queue, identify messages awaiting review, explain a simulated routing recommendation, or list staff overrides. I cannot provide diagnosis, treatment, medication advice, or patient-facing medical guidance.";
+}
+
+function submitAssistantQuestion(question) {
+  const trimmed = question.trim();
+  if (!trimmed) return;
+  addAssistantMessage("user", trimmed);
+  addAssistantMessage("assistant", deterministicAssistantResponse(trimmed));
+  elements.assistantInput.value = "";
+}
+
 elements.search.addEventListener("input", (event) => {
   state.search = event.target.value;
   renderQueue();
@@ -249,10 +329,19 @@ elements.form.addEventListener("submit", (event) => {
 });
 $("#mobile-queue-button").addEventListener("click", openMobileQueue);
 elements.overlay.addEventListener("click", closeMobileQueue);
+document.querySelectorAll(".nav-item").forEach((button) => button.addEventListener("click", () => switchView(button.dataset.view)));
+$("#ask-ai-launcher").addEventListener("click", openAssistant);
+$("#close-assistant").addEventListener("click", closeAssistant);
+document.querySelectorAll(".assistant-prompt").forEach((button) => button.addEventListener("click", () => submitAssistantQuestion(button.textContent)));
+elements.assistantForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  submitAssistantQuestion(elements.assistantInput.value);
+});
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
     closeChangeForm();
     closeMobileQueue();
+    closeAssistant();
   }
 });
 

@@ -22,6 +22,16 @@
           <div class="product-name">Message Routing Assistant</div>
         </div>
       </div>
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <button class="nav-item active" type="button" data-view="review" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+          Review queue
+        </button>
+        <button class="nav-item" type="button" data-view="insights">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V9M12 19V5M19 19v-7"/></svg>
+          Insights
+        </button>
+      </nav>
       <div class="header-actions">
         <div class="demo-pill"><span class="demo-dot"></span>Simulation mode</div>
         <button class="icon-button" aria-label="Help and information" title="Help and information">
@@ -39,7 +49,7 @@
       <p><strong>Portfolio simulation.</strong> Recommendations are pre-scripted for demonstration and are not clinically validated. A staff member must review every message.</p>
     </div>
 
-    <main class="workspace">
+    <main class="workspace app-view active" id="review-view">
       <aside class="queue-panel" aria-label="Patient message queue">
         <div class="queue-header">
           <div>
@@ -182,8 +192,151 @@
         </div>
       </section>
     </main>
+
+    <main class="insights-view app-view" id="insights-view" hidden>
+      <div class="insights-wrap">
+        <div class="insights-heading-row">
+          <div>
+            <p class="eyebrow">Workflow learning</p>
+            <h1>Insights</h1>
+            <p class="page-description">AI-Assisted Message Routing Performance</p>
+            <p class="insights-disclosure">Illustrative metrics shown for portfolio demonstration purposes.</p>
+          </div>
+        </div>
+
+        <div class="metrics-grid" aria-label="AI-assisted routing summary metrics">
+          <article class="metric-card primary-metric">
+            <div class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
+            <p>Messages reviewed</p><strong>1,248</strong><small>Pilot volume</small>
+          </article>
+          <article class="metric-card">
+            <div class="metric-icon confirmed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></div>
+            <p>Confirmed by staff</p><strong>82%</strong><small>AI route accepted</small>
+          </article>
+          <article class="metric-card">
+            <div class="metric-icon changed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M4 17h16M17 4v6M10 14v6"/></svg></div>
+            <p>Routes changed</p><strong>13%</strong><small>Staff override recorded</small>
+          </article>
+          <article class="metric-card">
+            <div class="metric-icon escalated"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m0 0-5 5m5-5 5 5"/></svg></div>
+            <p>Escalated for review</p><strong>5%</strong><small>Human review requested</small>
+          </article>
+        </div>
+
+        <div class="comparison-strip">
+          <article class="comparison-card">
+            <div>
+              <span class="field-label">Average handling time</span>
+              <div class="comparison-values"><span><b>4.8</b> min<small>Baseline</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg><span class="improved"><b>3.2</b> min<small>AI-Assisted</small></span></div>
+            </div>
+            <span class="change-chip">−33%</span>
+          </article>
+          <article class="comparison-card">
+            <div>
+              <span class="field-label">Initial misrouting rate</span>
+              <div class="comparison-values"><span><b>14</b>%<small>Baseline</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg><span class="improved"><b>7</b>%<small>AI-Assisted</small></span></div>
+            </div>
+            <span class="change-chip">−7 pts</span>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="chart-card destination-chart-card">
+            <div class="chart-heading"><div><h2>Messages by destination</h2><p>Reviewed volume</p></div><span>n = 1,248</span></div>
+            <div class="horizontal-bars" aria-label="Messages by destination bar chart">
+              <div class="bar-row"><span>RN Triage</span><div class="bar-track"><i style="--bar: 100%"></i></div><b>418</b></div>
+              <div class="bar-row"><span>Administrative</span><div class="bar-track"><i style="--bar: 91%"></i></div><b>382</b></div>
+              <div class="bar-row"><span>Scheduling</span><div class="bar-track"><i style="--bar: 54%"></i></div><b>226</b></div>
+              <div class="bar-row"><span>Medication Pool</span><div class="bar-track"><i style="--bar: 34%"></i></div><b>142</b></div>
+              <div class="bar-row"><span>Provider Review</span><div class="bar-track"><i style="--bar: 19%"></i></div><b>80</b></div>
+            </div>
+          </article>
+
+          <article class="chart-card priority-chart-card">
+            <div class="chart-heading"><div><h2>Messages by priority</h2><p>Routing priority</p></div></div>
+            <div class="donut-layout">
+              <div class="donut priority-donut" role="img" aria-label="Routine 72 percent, Priority Review 23 percent, Urgent Review 5 percent"><span><strong>1,248</strong><small>messages</small></span></div>
+              <div class="chart-legend">
+                <div><i class="legend-dot routine-dot"></i><span>Routine</span><b>72%</b></div>
+                <div><i class="legend-dot priority-dot"></i><span>Priority Review</span><b>23%</b></div>
+                <div><i class="legend-dot urgent-dot"></i><span>Urgent Review</span><b>5%</b></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="chart-card outcome-card">
+            <div class="chart-heading"><div><h2>Recommendation outcomes</h2><p>Staff actions</p></div></div>
+            <div class="stacked-bar" aria-label="Confirmed 82 percent, changed 13 percent, escalated 5 percent"><i class="confirmed-segment" style="width:82%"></i><i class="changed-segment" style="width:13%"></i><i class="escalated-segment" style="width:5%"></i></div>
+            <div class="outcome-stats">
+              <div><i class="legend-dot confirmed-dot"></i><span>Confirmed</span><strong>82%</strong><small>1,023 messages</small></div>
+              <div><i class="legend-dot changed-dot"></i><span>Changed</span><strong>13%</strong><small>162 messages</small></div>
+              <div><i class="legend-dot escalated-dot"></i><span>Escalated</span><strong>5%</strong><small>63 messages</small></div>
+            </div>
+          </article>
+
+          <article class="chart-card reasons-card">
+            <div class="chart-heading"><div><h2>Why staff changed a route</h2><p>Override-reason themes</p></div></div>
+            <div class="reason-list">
+              <div><span>Clinical context not captured</span><b>34%</b><i><em style="width:34%"></em></i></div>
+              <div><span>Different team owns follow-up</span><b>26%</b><i><em style="width:26%"></em></i></div>
+              <div><span>Multiple intents in message</span><b>21%</b><i><em style="width:21%"></em></i></div>
+              <div><span>Insufficient information</span><b>12%</b><i><em style="width:12%"></em></i></div>
+              <div><span>Other workflow reason</span><b>7%</b><i><em style="width:7%"></em></i></div>
+            </div>
+          </article>
+        </div>
+
+        <section class="human-impact" aria-labelledby="human-impact-heading">
+          <div class="impact-heading">
+            <div><p class="eyebrow">Human impact</p><h2 id="human-impact-heading">Hypothetical staff experience measures</h2></div>
+            <p>Illustrative survey concepts—not actual research findings.</p>
+          </div>
+          <div class="impact-grid">
+            <article><span class="impact-value positive">76%</span><div><strong>Reduced routing effort</strong><p>Staff who might report spending less effort deciding where messages belong.</p></div></article>
+            <article><span class="impact-value positive">71%</span><div><strong>Improved routing confidence</strong><p>Staff who might report greater confidence with decision support available.</p></div></article>
+            <article><span class="impact-value caution">18%</span><div><strong>AI-related stress or uncertainty</strong><p>Staff who might report added uncertainty when reviewing an AI recommendation.</p></div></article>
+          </div>
+        </section>
+
+      </div>
+    </main>
   </div>
 
+  <button class="ask-ai-launcher" id="ask-ai-launcher" type="button" aria-haspopup="dialog" aria-controls="ask-ai-panel" aria-expanded="false">
+    <span class="ai-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 14 9l5.5 2-5.5 2-2 5.5-2-5.5-5.5-2L10 9l2-5.5Z"/></svg></span>
+    <span><strong>Ask Harbor AI</strong><small>Internal workflow assistant</small></span>
+  </button>
+
+  <aside class="assistant-panel" id="ask-ai-panel" role="dialog" aria-modal="true" aria-labelledby="assistant-title" hidden>
+    <div class="assistant-header">
+      <div class="assistant-title-row">
+        <span class="ai-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 14 9l5.5 2-5.5 2-2 5.5-2-5.5-5.5-2L10 9l2-5.5Z"/></svg></span>
+        <div><h2 id="assistant-title">Ask Harbor AI</h2><p>Internal workflow assistant</p></div>
+      </div>
+      <button class="icon-button" id="close-assistant" type="button" aria-label="Close Ask Harbor AI">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="assistant-messages" id="assistant-messages" aria-live="polite">
+      <div class="assistant-welcome">
+        <h3>How can I help with the message queue?</h3>
+        <p>I can help identify priority messages, explain routing recommendations, review overrides, and summarize the current queue.</p>
+        <small>Demo assistant · Workflow support only · No clinical guidance.</small>
+      </div>
+    </div>
+    <div class="suggested-prompts" id="suggested-prompts" aria-label="Suggested questions">
+      <button class="assistant-prompt" type="button">What messages need my attention first?</button>
+      <button class="assistant-prompt" type="button">Show me messages awaiting clinical review.</button>
+      <button class="assistant-prompt" type="button">Why was this message routed to RN Triage?</button>
+      <button class="assistant-prompt" type="button">Which messages were overridden today?</button>
+      <button class="assistant-prompt" type="button">Summarize the current queue.</button>
+    </div>
+    <form class="assistant-input-row" id="assistant-form">
+      <label class="sr-only" for="assistant-input">Ask about the message queue</label>
+      <input id="assistant-input" type="text" autocomplete="off" placeholder="Ask about the queue…">
+      <button type="submit" aria-label="Send question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 16-8-5 16-3-6-8-2Z"/><path d="m12 14 8-10"/></svg></button>
+    </form>
+  </aside>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="mobile-overlay" id="mobile-overlay"></div>
   <script src="app.js"></script>

@@ -1,115 +1,92 @@
-# Harbor Health — AI Patient Message Routing Assistant
+# Harbor Health AI Patient Message Routing Assistant
 
-A portfolio case study and interactive prototype exploring how AI could support patient-message routing in a fictional outpatient healthcare organization.
+A lightweight, front-end-only portfolio prototype showing a proposed human-in-the-loop patient-message review workflow for a fictional outpatient organization.
 
-## Live prototype
+## Important safety note
 
-This repository is ready for static deployment with GitHub Pages. The interactive demo is contained in the repository root (`index.html`, `styles.css`, `app.js`) and requires no API key, database, authentication, or paid service.
+All patients, messages, recommendations, and workflow actions are fictional and pre-scripted. The prototype is not clinically validated and must not be used for patient care. It does not provide medical advice or connect to an EHR, patient portal, database, or live AI service.
 
-> **Important:** The deployed interface uses pre-scripted, simulated AI recommendations. It is a human-in-the-loop workflow demonstration, not a clinically validated or production-ready medical system.
+## Run locally
 
-## Problem explored
+No installation, API key, account, or paid service is required.
 
-Harbor Health is a fictional health system experiencing high patient-portal message volume, routing delays, avoidable clinical escalations, and staff burden. The proposed workflow uses AI as decision support for medical assistants (MAs): the system recommends a destination and priority, explains the basis for the recommendation, and leaves the routing decision with the human reviewer.
+### Simplest option
 
-The prototype intentionally emphasizes **augmentation before automation**.
+Open `index.html` directly in a modern browser.
 
-## Human-in-the-loop design
+### Local web server
 
-The MA-facing interface supports:
+From this folder, run either:
 
-- reviewing the original patient message;
-- viewing a recommended destination and priority;
-- reviewing a short routing rationale;
-- confirming the route;
-- changing the route and optionally documenting why; and
-- escalating ambiguous cases for additional human review.
-
-The interface does **not** display an AI confidence percentage. The design prioritizes review of the recommendation rationale rather than encouraging reliance on a confidence score.
-
-## What is implemented
-
-### Interactive front end
-
-The root-level static application demonstrates five fictional scenarios, including administrative routing, clinical triage, a buried clinical concern, provider review, and an ambiguous case requiring human review.
-
-### Synthetic evaluation data
-
-`evaluation/harbor_health_patient_messages.csv` contains 1,000 synthetic portal messages used for exploratory evaluation. `evaluation/harbor_health_challenge_set.csv` contains a separate 200-message challenge set designed to test generalization to novel language and more difficult cases.
-
-No real patient data or protected health information is used.
-
-### Deterministic baseline
-
-A message-only rules baseline was evaluated before introducing an LLM. It achieved 93.3% destination accuracy on the original synthetic dataset, but performance fell to 23.0% on the frozen challenge set. Clinical-escalation false-negative rate increased to 94.0%, and urgent-review recall fell to 0%.
-
-This result highlighted a key implementation risk: apparent performance on familiar synthetic language did not generalize to novel phrasing. The project therefore treats the challenge set and safety-focused error analysis as more informative than the initial headline accuracy.
-
-See:
-
-- `evaluation/rules_baseline_report.md`
-- `evaluation/challenge_set_comparison_report.md`
-- `evaluation/fictional_routing_policy.md`
-
-### LLM evaluation pipeline
-
-`evaluation/llm_routing.py` and `evaluation/llm_routing_prompt.md` contain a prepared pipeline for evaluating an LLM against the frozen challenge set using structured outputs and a fixed fictional routing policy.
-
-**The LLM evaluation was not executed.** No LLM performance results are claimed in this repository. Running that pipeline would require separately configured API access.
-
-## Repository structure
-
-```text
-harbor-health-ai-routing/
-├── index.html
-├── styles.css
-├── app.js
-├── README.md
-├── .gitignore
-└── evaluation/
-    ├── fictional_routing_policy.md
-    ├── harbor_health_patient_messages.csv
-    ├── harbor_health_challenge_set.csv
-    ├── generate_dataset.py
-    ├── generator_v2.py
-    ├── generate_challenge_set.py
-    ├── rules_baseline.py
-    ├── rules_baseline_report.md
-    ├── rules_baseline_metrics.json
-    ├── rules_baseline_predictions.csv
-    ├── challenge_set_comparison_report.md
-    ├── rules_challenge_metrics.json
-    ├── rules_challenge_predictions.csv
-    ├── llm_routing.py
-    └── llm_routing_prompt.md
-```
-
-## Run the prototype locally
-
-No installation is required. Open `index.html` in a modern browser, or from the repository root run:
-
-```bash
+```shell
 python -m http.server 8080
 ```
 
-Then visit `http://localhost:8080`.
+or:
 
-## Deploy with GitHub Pages
+```shell
+npx serve .
+```
 
-1. Create a GitHub repository and upload the contents of this folder.
-2. In the repository, open **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select the `main` branch and `/ (root)` folder.
-5. Save. GitHub Pages will provide the public deployment URL after the site builds.
+Then open `http://localhost:8080`.
 
-Because the demo is static, no environment variables or backend hosting are required for the deployed portfolio experience.
+## Demonstrated scenarios
 
-## Safety and limitations
+The inbox includes five pre-scripted cases:
 
-This project is a portfolio simulation. All organizations, patients, messages, labels, routing policies, and recommendations are fictional. The routing policy has not been clinically validated. The system must not be used for patient care, diagnosis, treatment, medical advice, or real clinical routing.
+1. Straightforward billing administration
+2. Straightforward clinical triage
+3. A clinical concern buried in a scheduling request
+4. A planned decision for Provider Review
+5. An ambiguous message requiring human review
 
-A real-world implementation would require, at minimum, qualified clinical and operational stakeholder validation, representative data, privacy/security review, EHR integration design, prospective testing, human-factors validation, monitoring, governance, and organization-specific safety thresholds.
+## Interactions
 
-## Evaluation philosophy
+- Select messages from the review queue.
+- Accept the simulated recommendation.
+- Change the destination and optionally document an override reason.
+- Escalate a message for additional human review.
+- Search the scripted message queue.
+- Use the responsive queue drawer on smaller screens.
+- Open **Insights** to explore clearly labeled simulated pilot analytics.
+- Open **Ask Harbor AI** to try deterministic, pre-scripted workflow assistance.
 
-The project intentionally evaluates more than overall accuracy. For a healthcare workflow, the consequences of errors differ. Safety-focused measures include clinical-escalation recall, false-negative rate, urgent-review recall, under-triage, per-destination performance, and qualitative review of clinically important failures. Human outcomes such as workload, stress, appropriate reliance, overrides, and adoption would also be evaluated in a real pilot.
+Actions are held only in browser memory and disappear when the page reloads.
+
+## Insights dashboard
+
+The **Simulated Pilot Metrics** view demonstrates how a future pilot might report message volume, staff confirmation and override activity, human-review escalation, handling time, and initial misrouting. It also includes simple destination, priority, outcome, and override-reason visualizations.
+
+Every dashboard value is invented for this portfolio demonstration. The Human Impact measures are hypothetical survey concepts, not real deployment results or research findings.
+
+## Ask Harbor AI
+
+Ask Harbor AI is an internal staff workflow assistant—not a patient-facing medical chatbot. It can:
+
+- Identify which scripted messages may need attention first.
+- List messages awaiting clinical review.
+- Explain a simulated routing recommendation.
+- Summarize the current fictional queue.
+- Report route changes recorded during the current demo session.
+
+The assistant uses deterministic keyword matching and pre-scripted responses in `app.js`. It does not call an LLM, OpenAI API, or any external or paid service. Its responses are simulated and operate entirely in the browser.
+
+### Safety boundaries
+
+The assistant does not diagnose, recommend treatment, provide medication advice, answer clinical questions for clinicians, or create patient-facing medical guidance. When a user asks for clinical guidance, it returns a boundary response and directs the workflow back to qualified clinical staff. These controls are illustrative and would require clinical, operational, privacy, security, accessibility, and usability validation before any real implementation.
+
+## What is simulated
+
+- Patient identities and portal messages
+- AI routing destinations, priorities, and rationales
+- All pilot and Human Impact metrics
+- Ask Harbor AI questions and responses
+- Staff decisions stored temporarily in browser memory
+
+There is no authentication, persistence, database, EHR integration, live model, or external API connection.
+
+## Files
+
+- `index.html` — application structure
+- `styles.css` — responsive visual design
+- `app.js` — scripted data and interactions
